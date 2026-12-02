@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11111b">
+  <meta name="description" content="NOVA is a thoughtful AI assistant for learning, ideas and everyday questions.">
+  <title>NOVA AI — Think clearly. Ask anything safely.</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/nova.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><span class="brand-mark">✦</span><span>NOVA</span><small>AI</small></div>
+      <button class="new-chat" id="newChat"><span>＋</span> New chat</button>
+      <div class="side-label">YOUR SPACE</div>
+      <div class="history-list" id="historyList">
+        <p class="empty-history">Your recent chats will appear here.</p>
+      </div>
+      <div class="sidebar-bottom">
+        <div class="profile"><div class="avatar">N</div><div><strong>Guest mode</strong><small>Chats stay on this device</small></div></div>
+        <p class="privacy-note">Please don't share passwords or private personal information.</p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+        <div class="mobile-brand">✦ NOVA</div>
+        <div class="top-actions">
+          <span class="status"><i></i> AI assistant</span>
+          <button class="icon-btn" id="themeBtn" aria-label="Toggle theme" title="Toggle theme">☼</button>
+          <button class="install-btn" id="installBtn" hidden>Install app</button>
+        </div>
+      </header>
+
+      <section class="chat-area" id="chatArea">
+        <div class="welcome" id="welcome">
+          <div class="orb"><span>✦</span></div>
+          <p class="eyebrow">YOUR THINKING PARTNER</p>
+          <h1>Big questions.<br><em>Clearer thinking.</em></h1>
+          <p class="welcome-copy">A space to learn, explore ideas and work through everyday questions.</p>
+          <div class="suggestions">
+            <button class="suggestion" data-prompt="Help me understand a difficult school topic in simple steps."><span>✎</span><b>Study smarter</b><small>Break down a difficult topic</small></button>
+            <button class="suggestion" data-prompt="Help me think through a decision. Ask me a few useful questions first."><span>◇</span><b>Think it through</b><small>Get a fresh perspective</small></button>
+            <button class="suggestion" data-prompt="Give me three creative project ideas I can build with basic JavaScript."><span>✧</span><b>Get creative</b><small>Find your next idea</small></button>
+            <button class="suggestion" data-prompt="Teach me one useful technology concept with an example."><span>⌘</span><b>Learn something</b><small>Explore a new concept</small></button>
+          </div>
+        </div>
+        <div class="messages" id="messages" aria-live="polite"></div>
+      </section>
+
+      <footer class="composer-wrap">
+        <form class="composer" id="chatForm">
+          <textarea id="messageInput" rows="1" maxlength="4000" placeholder="Message NOVA..." aria-label="Message NOVA"></textarea>
+          <div class="composer-bottom">
+            <span class="input-hint">Enter to send · Shift + Enter for a new line</span>
+            <button class="send-btn" id="sendBtn" type="submit" aria-label="Send message">↑</button>
+          </div>
+        </form>
+        <p class="disclaimer">NOVA can make mistakes. Check important information with trusted sources.</p>
+      </footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
